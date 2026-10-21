@@ -161,13 +161,16 @@ export default function Page() {
           aria-label="Main navigation"
         >
           <a href="#work" onClick={() => setMenuOpen(false)}>
-            Selected work
+            Portfolio
+          </a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>
+            About
           </a>
           <a href="#experience" onClick={() => setMenuOpen(false)}>
             Experience
           </a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>
-            About
+          <a href="#contact" onClick={() => setMenuOpen(false)}>
+            Contact
           </a>
         </nav>
       </header>
@@ -196,7 +199,7 @@ export default function Page() {
           <a
             href="#work"
             className="circle-link"
-            aria-label="Scroll to selected work"
+            aria-label="Scroll to portfolio"
           >
             ↓
           </a>
@@ -209,7 +212,7 @@ export default function Page() {
 
       <section className="work-section section-pad" id="work">
         <div className="section-heading">
-          <p className="eyebrow">Selected work</p>
+          <p className="eyebrow">Portfolio</p>
           <p className="section-note">
             Systems, products &amp; platforms
             <br />
@@ -350,7 +353,7 @@ export default function Page() {
         </div>
       </section>
 
-      <footer className="footer section-pad">
+      <footer className="footer section-pad" id="contact">
         <div className="footer-kicker">Have a system to build?</div>
         <h2>
           Let’s make it
