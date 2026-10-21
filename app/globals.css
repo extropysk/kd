@@ -37,7 +37,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .live-dot { background: var(--orange); border-radius: 50%; display: inline-block; height: 7px; width: 7px; }
 .hero h1 { font-size: clamp(4rem, 10.5vw, 10.7rem); font-weight: 800; letter-spacing: -.095em; line-height: .86; margin: auto 0; max-width: 1000px; }
 .hero h1 em, .about-statement em, .footer h2 em { color: var(--orange); font-style: normal; }
-.hero-bottom { align-items: end; display: grid; gap: 3vw; grid-template-columns: minmax(220px, 330px) 1fr minmax(145px, 200px); }
+.hero-bottom { align-items: end; display: grid; gap: 3vw; grid-template-columns: minmax(220px, 330px) 1fr minmax(145px, 200px); padding-top: clamp(20px, 2.5vw, 40px); }
 .hero-intro { font-size: .92rem; line-height: 1.6; margin: 0; max-width: 310px; }
 .circle-link { align-items: center; border: 1px solid var(--ink); border-radius: 50%; display: flex; font-size: 1.4rem; height: 66px; justify-content: center; justify-self: center; transition: background .2s, color .2s, transform .2s; width: 66px; }
 .circle-link:hover { background: var(--orange); border-color: var(--orange); color: var(--paper); transform: translateY(4px); }
