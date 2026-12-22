@@ -46,6 +46,7 @@ test('Markdown 404 audit requires a real Markdown body, media type, discovery li
 
 test('GitHub Pages static export exposes discovery files while preserving HTML responses', async () => {
   const types = { '.html': 'text/html', '.txt': 'text/plain', '.md': 'text/plain', '.xml': 'application/xml', '.png': 'image/png' }
+  const overrides = new Map()
   const server = createServer(async (req, res) => {
     try {
       const request = new Request(`http://localhost${req.url}`, { method: req.method, headers: req.headers })
@@ -59,7 +60,7 @@ test('GitHub Pages static export exposes discovery files while preserving HTML r
       const pages = { '/': 'index.html', '/about/': 'about/index.html', '/contact/': 'contact/index.html', '/privacy/': 'privacy/index.html' }
       const file = pages[path] || (['/llms.txt', '/index.md', '/404.md', '/robots.txt', '/sitemap.xml', '/og.png'].includes(path) ? path.slice(1) : null)
       const extension = file?.slice(file.lastIndexOf('.')) || '.html'
-      const response = new Response(request.method === 'HEAD' ? null : await readFile(resolve('out', file || '404.html')), { status: file ? 200 : 404, headers: { 'Content-Type': types[extension] } })
+      const response = new Response(request.method === 'HEAD' ? null : overrides.get(path) ?? await readFile(resolve('out', file || '404.html')), { status: file ? 200 : 404, headers: { 'Content-Type': types[extension] } })
       res.writeHead(response.status, Object.fromEntries(response.headers))
       res.end(Buffer.from(await response.arrayBuffer()))
     } catch (error) { res.writeHead(500); res.end(error.message) }
@@ -100,5 +101,22 @@ test('GitHub Pages static export exposes discovery files while preserving HTML r
         assert.equal((await fetch(`http://127.0.0.1:${server.address().port}${path}`)).status, 200, `broken discovery link: ${match[1]}`)
       }
     }
+
+    // Editorial changes must pass without weakening required metadata checks.
+    const revisedHtml = html
+      .replace(/<title>.*?<\/title>/s, '<title>Independent engineering</title>')
+      .replace(/<h1\b[^>]*>.*?<\/h1>/s, '<h1>Build connected systems</h1>')
+      .replace(/<div class="hero-intro">.*?<\/div>/s, '<p>A shorter introduction.</p>')
+      .replace(/name="description" content="[^"]*"/, 'name="description" content="Architecture and integrations."')
+      .replace(/property="og:title" content="[^"]*"/, 'property="og:title" content="Engineering services"')
+    overrides.set('/', revisedHtml)
+    overrides.set('/llms.txt', '# Engineering portfolio\n\n> Systems and products.\n\n## Resources\n\n- [Profile](https://kd.extropy.sk/index.md)\n')
+    overrides.set('/index.md', '# Engineering profile\n\nA revised introduction.\n\n## Services\n\nArchitecture and integration.\n')
+    const about = await readFile('out/about/index.html', 'utf8')
+    overrides.set('/about/', about.replace(/<article\b[^>]*>.*?<\/article>/s, '<article><h1>About</h1><p>Independent engineer.</p></article>'))
+    await verifyEndpoints(`http://127.0.0.1:${server.address().port}`)
+
+    overrides.set('/', revisedHtml.replace(/name="description" content="[^"]*"/, 'name="description" content=""'))
+    await assert.rejects(verifyEndpoints(`http://127.0.0.1:${server.address().port}`), /name="description"/)
   } finally { await new Promise((resolve) => server.close(resolve)) }
 })
