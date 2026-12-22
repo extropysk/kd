@@ -38,7 +38,7 @@ export async function verifyEndpoints(base, { requireNegotiation = false } = {})
     ['/', 'text/html', (body) => {
       assert.match(body, /<title>Kristian Duda.*Software Architect/)
       assert.match(body, /<h1[^>]*>.*Kristian Duda.*Software Architect/s)
-      assert.match(body, /class="hero-intro">I’m Kristian Duda\. I combine hands-on full-stack development/)
+      assert.match(body, /class="hero-intro"><p>I combine hands-on full-stack development/)
       assert.match(body, /name="description" content="Kristian Duda is a full-stack product builder/)
       assert.match(body, /property="og:title" content="Kristian Duda/)
       assert.match(body, /property="og:url" content="https:\/\/kd\.extropy\.sk\/"/)

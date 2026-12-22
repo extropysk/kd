@@ -1,8 +1,10 @@
 # Kristian Duda — Full-stack Product Builder
 
-Kristian Duda is a full-stack product builder based in Poprad, Slovakia, and founder of Extropy. He combines hands-on full-stack development, software architecture, and technical leadership. His work spans business-system integrations, data-driven products, and production platforms. He uses AI agents to accelerate development, with responsibility for architecture and code review.
+Kristian Duda is a full-stack product builder based in Poprad, Slovakia, and founder of Extropy. He combines hands-on full-stack development, software architecture, and technical leadership. His work spans business-system integrations, data-driven products, and production platforms.
 
-AI-assisted Development & Integrations. He takes ownership from understanding the problem through implementation, review, and production delivery.
+His current focus is on AI agent orchestration, reusable software architecture, and integrating AI into development workflows.
+
+Software Architecture & System Integrations. He takes ownership from understanding the problem through implementation, review, and production delivery.
 
 Canonical portfolio: https://kd.extropy.sk/
 

@@ -177,8 +177,8 @@ export default function Page() {
 
       <section className="hero" id="top">
         <div className="hero-kicker">
-          <span className="live-dot" /> Full-stack Product Builder · AI-assisted
-          Development &amp; Integrations
+          <span className="live-dot" /> Full-stack Product Builder · Software
+          Architecture &amp; System Integrations
         </div>
         <h1>
           <span className="sr-only">
@@ -189,13 +189,17 @@ export default function Page() {
           to <em>product.</em>
         </h1>
         <div className="hero-bottom">
-          <p className="hero-intro">
-            I’m Kristian Duda. I combine hands-on full-stack development,
-            software architecture, and technical leadership. My work spans
-            business-system integrations, data-driven products, and production
-            platforms. I use AI agents to accelerate development, with
-            responsibility for architecture and code review.
-          </p>
+          <div className="hero-intro">
+            <p>
+              I combine hands-on full-stack development, software architecture,
+              and technical leadership. My work spans business-system
+              integrations, data-driven products, and production platforms.
+            </p>
+            <p>
+              My current focus is on AI agent orchestration, reusable software
+              architecture, and integrating AI into development workflows.
+            </p>
+          </div>
           <a
             href="#work"
             className="circle-link"
